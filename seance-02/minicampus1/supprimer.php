@@ -8,7 +8,7 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 
 $id = (int) ($_POST["id"] ?? 0);
 
-$requete = mysqli_prepare($connexion, "DELETE FROM etudiants WHERE id = ?");
+$requete = mysqli_prepare($connexion, "DELETE FROM etudiants WHERE idEtudiant = ?");
 mysqli_stmt_bind_param($requete, "i", $id);
 mysqli_stmt_execute($requete);
 

@@ -1,7 +1,7 @@
 <?php
 require "connexion.php";
 
-$resultat = mysqli_query($connexion, "SELECT * FROM etudiants ORDER BY nom, prenom");
+$resultat = mysqli_query($connexion, "SELECT * FROM etudiants ORDER BY nomEtudiant, prenomEtudiant");
 $etudiants = mysqli_fetch_all($resultat, MYSQLI_ASSOC);
 
 $messages = [
@@ -45,14 +45,14 @@ $message = $messages[$_GET["message"] ?? ""] ?? null;
         <?php foreach ($etudiants as $etudiant): ?>
             <tr>
                 <td><?= htmlspecialchars($etudiant["matricule"]) ?></td>
-                <td><?= htmlspecialchars($etudiant["prenom"]) ?></td>
-                <td><?= htmlspecialchars($etudiant["nom"]) ?></td>
-                <td><?= htmlspecialchars($etudiant["email"]) ?></td>
+                <td><?= htmlspecialchars($etudiant["prenomEtudiant"]) ?></td>
+                <td><?= htmlspecialchars($etudiant["nomEtudiant"]) ?></td>
+                <td><?= htmlspecialchars($etudiant["emailEtudiant"]) ?></td>
                 <td><?= htmlspecialchars($etudiant["classe"]) ?></td>
                 <td>
-                    <a class="btn btn-sm btn-outline-primary" href="formulaire.php?id=<?= $etudiant["id"] ?>">Modifier</a>
+                    <a class="btn btn-sm btn-outline-primary" href="formulaire.php?id=<?= $etudiant["idEtudiant"] ?>">Modifier</a>
                     <form class="d-inline" method="post" action="supprimer.php" onsubmit="return confirm('Supprimer cet étudiant ?')">
-                        <input type="hidden" name="id" value="<?= $etudiant["id"] ?>">
+                        <input type="hidden" name="id" value="<?= $etudiant["idEtudiant"] ?>">
                         <button class="btn btn-sm btn-outline-danger" type="submit">Supprimer</button>
                     </form>
                 </td>

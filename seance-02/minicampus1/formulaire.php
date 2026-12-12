@@ -4,10 +4,10 @@ require "connexion.php";
 $classes = ["L3 LGL", "L3 LRT", "M1 MDS"];
 $id = isset($_GET["id"]) ? (int) $_GET["id"] : 0;
 
-$etudiant = ["matricule" => "", "prenom" => "", "nom" => "", "email" => "", "classe" => ""];
+$etudiant = ["matricule" => "", "prenomEtudiant" => "", "nomEtudiant" => "", "emailEtudiant" => "", "classe" => ""];
 
 if ($id > 0) {
-    $requete = mysqli_prepare($connexion, "SELECT * FROM etudiants WHERE id = ?");
+    $requete = mysqli_prepare($connexion, "SELECT * FROM etudiants WHERE idEtudiant = ?");
     mysqli_stmt_bind_param($requete, "i", $id);
     mysqli_stmt_execute($requete);
     $etudiant = mysqli_fetch_assoc(mysqli_stmt_get_result($requete));
@@ -21,21 +21,21 @@ if ($id > 0) {
 $erreurs = [];
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    foreach (["matricule", "prenom", "nom", "email", "classe"] as $champ) {
+    foreach (["matricule", "prenomEtudiant", "nomEtudiant", "emailEtudiant", "classe"] as $champ) {
         $etudiant[$champ] = trim($_POST[$champ] ?? "");
         if ($etudiant[$champ] === "") {
             $erreurs[$champ] = "Ce champ est obligatoire.";
         }
     }
-    if (!isset($erreurs["email"]) && !filter_var($etudiant["email"], FILTER_VALIDATE_EMAIL)) {
-        $erreurs["email"] = "Adresse e-mail invalide.";
+    if (!isset($erreurs["emailEtudiant"]) && !filter_var($etudiant["emailEtudiant"], FILTER_VALIDATE_EMAIL)) {
+        $erreurs["emailEtudiant"] = "Adresse e-mail invalide.";
     }
     if (!isset($erreurs["classe"]) && !in_array($etudiant["classe"], $classes, true)) {
         $erreurs["classe"] = "Classe inconnue.";
     }
 
     if (!isset($erreurs["matricule"])) {
-        $requete = mysqli_prepare($connexion, "SELECT COUNT(*) AS nombre FROM etudiants WHERE matricule = ? AND id <> ?");
+        $requete = mysqli_prepare($connexion, "SELECT COUNT(*) AS nombre FROM etudiants WHERE matricule = ? AND idEtudiant <> ?");
         mysqli_stmt_bind_param($requete, "si", $etudiant["matricule"], $id);
         mysqli_stmt_execute($requete);
         $ligne = mysqli_fetch_assoc(mysqli_stmt_get_result($requete));
@@ -47,16 +47,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (count($erreurs) === 0) {
         if ($id === 0) {
             $requete = mysqli_prepare($connexion,
-                "INSERT INTO etudiants (matricule, prenom, nom, email, classe) VALUES (?, ?, ?, ?, ?)");
+                "INSERT INTO etudiants (matricule, prenomEtudiant, nomEtudiant, emailEtudiant, classe) VALUES (?, ?, ?, ?, ?)");
             mysqli_stmt_bind_param($requete, "sssss",
-                $etudiant["matricule"], $etudiant["prenom"], $etudiant["nom"], $etudiant["email"], $etudiant["classe"]);
+                $etudiant["matricule"], $etudiant["prenomEtudiant"], $etudiant["nomEtudiant"], $etudiant["emailEtudiant"], $etudiant["classe"]);
             mysqli_stmt_execute($requete);
             header("Location: index.php?message=ajoute");
         } else {
             $requete = mysqli_prepare($connexion,
-                "UPDATE etudiants SET matricule = ?, prenom = ?, nom = ?, email = ?, classe = ? WHERE id = ?");
+                "UPDATE etudiants SET matricule = ?, prenomEtudiant = ?, nomEtudiant = ?, emailEtudiant = ?, classe = ? WHERE idEtudiant = ?");
             mysqli_stmt_bind_param($requete, "sssssi",
-                $etudiant["matricule"], $etudiant["prenom"], $etudiant["nom"], $etudiant["email"], $etudiant["classe"], $id);
+                $etudiant["matricule"], $etudiant["prenomEtudiant"], $etudiant["nomEtudiant"], $etudiant["emailEtudiant"], $etudiant["classe"], $id);
             mysqli_stmt_execute($requete);
             header("Location: index.php?message=modifie");
         }
@@ -66,7 +66,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 $titre = $id === 0 ? "Ajouter un étudiant" : "Modifier un étudiant";
 $action = $id === 0 ? "formulaire.php" : "formulaire.php?id=" . $id;
-$champs = ["matricule" => "Matricule", "prenom" => "Prénom", "nom" => "Nom", "email" => "E-mail"];
+$champs = ["matricule" => "Matricule", "prenomEtudiant" => "Prénom", "nomEtudiant" => "Nom", "emailEtudiant" => "E-mail"];
 ?>
 <!DOCTYPE html>
 <html lang="fr">
