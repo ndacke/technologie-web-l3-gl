@@ -1,7 +1,7 @@
 <?php
 require "connexion.php";
 
-$resultat = mysqli_query($connexion, "SELECT * FROM etudiants ORDER BY nomEtudiant, prenomEtudiant");
+$resultat = mysqli_query($connexion, "SELECT * FROM etudiant ORDER BY nomEtudiant, prenomEtudiant");
 $etudiants = mysqli_fetch_all($resultat, MYSQLI_ASSOC);
 
 $messages = [

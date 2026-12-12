@@ -7,7 +7,7 @@ $id = isset($_GET["id"]) ? (int) $_GET["id"] : 0;
 $etudiant = ["matricule" => "", "prenomEtudiant" => "", "nomEtudiant" => "", "emailEtudiant" => "", "classe" => ""];
 
 if ($id > 0) {
-    $requete = mysqli_prepare($connexion, "SELECT * FROM etudiants WHERE idEtudiant = ?");
+    $requete = mysqli_prepare($connexion, "SELECT * FROM etudiant WHERE idEtudiant = ?");
     mysqli_stmt_bind_param($requete, "i", $id);
     mysqli_stmt_execute($requete);
     $etudiant = mysqli_fetch_assoc(mysqli_stmt_get_result($requete));
@@ -35,7 +35,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     if (!isset($erreurs["matricule"])) {
-        $requete = mysqli_prepare($connexion, "SELECT COUNT(*) AS nombre FROM etudiants WHERE matricule = ? AND idEtudiant <> ?");
+        $requete = mysqli_prepare($connexion, "SELECT COUNT(*) AS nombre FROM etudiant WHERE matricule = ? AND idEtudiant <> ?");
         mysqli_stmt_bind_param($requete, "si", $etudiant["matricule"], $id);
         mysqli_stmt_execute($requete);
         $ligne = mysqli_fetch_assoc(mysqli_stmt_get_result($requete));
@@ -47,14 +47,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (count($erreurs) === 0) {
         if ($id === 0) {
             $requete = mysqli_prepare($connexion,
-                "INSERT INTO etudiants (matricule, prenomEtudiant, nomEtudiant, emailEtudiant, classe) VALUES (?, ?, ?, ?, ?)");
+                "INSERT INTO etudiant (matricule, prenomEtudiant, nomEtudiant, emailEtudiant, classe) VALUES (?, ?, ?, ?, ?)");
             mysqli_stmt_bind_param($requete, "sssss",
                 $etudiant["matricule"], $etudiant["prenomEtudiant"], $etudiant["nomEtudiant"], $etudiant["emailEtudiant"], $etudiant["classe"]);
             mysqli_stmt_execute($requete);
             header("Location: index.php?message=ajoute");
         } else {
             $requete = mysqli_prepare($connexion,
-                "UPDATE etudiants SET matricule = ?, prenomEtudiant = ?, nomEtudiant = ?, emailEtudiant = ?, classe = ? WHERE idEtudiant = ?");
+                "UPDATE etudiant SET matricule = ?, prenomEtudiant = ?, nomEtudiant = ?, emailEtudiant = ?, classe = ? WHERE idEtudiant = ?");
             mysqli_stmt_bind_param($requete, "sssssi",
                 $etudiant["matricule"], $etudiant["prenomEtudiant"], $etudiant["nomEtudiant"], $etudiant["emailEtudiant"], $etudiant["classe"], $id);
             mysqli_stmt_execute($requete);
