@@ -29,6 +29,7 @@ Le dossier [bootstrap](bootstrap) contient Bootstrap 5.3.3, utilisable sans Inte
 | 1 | Le backend, PHP, la POO, les API REST, les installations | [Présentation](seance-01/SEANCE_01_notions_php_poo_backend_installations.pdf) · [exemples](seance-01/exemples) |
 | 2 | MiniCampus : modélisation, CRUD en PHP, premiers pas avec Laravel | [Présentation](seance-02/SEANCE_02_minicampus_php_laravel.pdf) · [TP](seance-02/TP_SEANCE_02_minicampus_php_laravel.pdf) · [code, version simple](seance-02/minicampus1) |
 | 3 | MiniCampus avec des classes : MVC et PDO | [Guide](seance-03/GUIDE_L3_GL_minicampus3.pdf) · [kit de départ](seance-03/kit_depart) · [code](seance-03/minicampus3) |
+| 4 | Laravel : installation, premier projet et MiniCampus | [Présentation](seance-04/SEANCE_04_laravel_installation_premier_projet.pdf) |
 
 ## Lancer MiniCampus
 
