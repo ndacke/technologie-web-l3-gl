@@ -31,6 +31,17 @@ Le dossier [bootstrap](bootstrap) contient Bootstrap 5.3.3, utilisable sans Inte
 | 3 | MiniCampus avec des classes : MVC et PDO | [Guide](seance-03/GUIDE_L3_GL_minicampus3.pdf) · [kit de départ](seance-03/kit_depart) · [code](seance-03/minicampus3) |
 | 4 | Laravel : installation, premier projet et MiniCampus | [Présentation](seance-04/SEANCE_04_laravel_installation_premier_projet.pdf) |
 
+## MiniCampus avec Laravel
+
+Le dossier [minicampus](minicampus) contient le projet Laravel commencé en séance 4 : la liste des étudiants.
+
+1. Copier le dossier `minicampus` dans `C:\xampp\htdocs\`.
+2. Dans un terminal ouvert dans ce dossier : `composer install`
+3. Copier `.env.example` en `.env`, puis : `php artisan key:generate`
+4. Dans `.env`, remplacer `DB_CONNECTION=sqlite` par les lignes `DB_CONNECTION=mysql`, `DB_HOST=127.0.0.1`, `DB_PORT=3306`, `DB_DATABASE=minicampus`, `DB_USERNAME=root`, `DB_PASSWORD=`
+5. Créer la base avec [base_de_donnees/minicampus.sql](base_de_donnees/minicampus.sql).
+6. Lancer `php artisan serve`, puis ouvrir `http://127.0.0.1:8000/index`.
+
 ## Lancer MiniCampus
 
 1. Copier le dossier du projet (par exemple `minicampus3`) dans `C:\xampp\htdocs\`.
