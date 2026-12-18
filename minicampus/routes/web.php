@@ -12,5 +12,21 @@ Route::get('/accueil', function () {
 });
 
 //APPEL VIA CONTROLLER
-Route::get('/index', [EtudiantController::class, 'getEtudiants']);
 
+//Liste des etudiants
+Route::get('/etudiants', [EtudiantController::class, 'getEtudiants']);
+
+//Ajout
+//vers le formulaire de création
+Route::get('/etudiants/create', [EtudiantController::class, 'create']);
+//enregistrement d'un nouvel étudiant (creation)
+Route::post('/etudiants', [EtudiantController::class, 'save']);
+
+//UPDATE
+//vers le formulaire de modification
+Route::get('/etudiants/{id}/edit', [EtudiantController::class, 'edit']);
+//enregistrement d'un etudiant existant(update)
+Route::put('/etudiants/{id}', [EtudiantController::class, 'update']);
+
+//SUPPRESSION
+Route::delete('/etudiants/{id}', [EtudiantController::class, 'delete']);

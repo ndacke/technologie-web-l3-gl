@@ -10,5 +10,13 @@ class Etudiant extends Model
     protected $primaryKey ='idEtudiant';
     public $timestamps = false;
 
-    protected $fillable = ["matricue", "prenomEtudiant", "nomEtudiant", "emailEtudiant"];
+    protected $fillable = ["matricule", "prenomEtudiant", "nomEtudiant", "emailEtudiant"];
+
+    public static function generateMatricule(){
+        //ETU-000
+        $last = Etudiant::orderBy('matricule', 'desc')->value('matricule');
+        //recuperer le dernier + 1
+        $num = $last === null ? 1 : (int) substr($last, 4) + 1;
+        return 'ETU-' . str_pad($num, 3, '0', STR_PAD_LEFT);
+    }
 }

@@ -33,14 +33,14 @@ Le dossier [bootstrap](bootstrap) contient Bootstrap 5.3.3, utilisable sans Inte
 
 ## MiniCampus avec Laravel
 
-Le dossier [minicampus](minicampus) contient le projet Laravel commencé en séance 4 : la liste des étudiants.
+Le dossier [minicampus](minicampus) contient le projet Laravel des séances 4 et 5 : la liste, l’ajout (matricule généré automatiquement), la modification et la suppression des étudiants, avec des vues PHP et Bootstrap.
 
 1. Copier le dossier `minicampus` dans `C:\xampp\htdocs\`.
 2. Dans un terminal ouvert dans ce dossier : `composer install`
 3. Copier `.env.example` en `.env`, puis : `php artisan key:generate`
 4. Dans `.env`, remplacer `DB_CONNECTION=sqlite` par les lignes `DB_CONNECTION=mysql`, `DB_HOST=127.0.0.1`, `DB_PORT=3306`, `DB_DATABASE=minicampus`, `DB_USERNAME=root`, `DB_PASSWORD=`
 5. Créer la base avec [base_de_donnees/minicampus.sql](base_de_donnees/minicampus.sql).
-6. Lancer `php artisan serve`, puis ouvrir `http://127.0.0.1:8000/index`.
+6. Lancer `php artisan serve`, puis ouvrir `http://127.0.0.1:8000/etudiants`.
 
 ## Lancer MiniCampus
 
